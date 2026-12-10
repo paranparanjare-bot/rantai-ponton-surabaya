@@ -723,15 +723,15 @@ section {
 .product-image {
     position: relative;
     width: 100%;
-    height: 180px;
-    background: var(--bg-secondary);
+    aspect-ratio: 4 / 3;
+    background: #e7e7e3;
     overflow: hidden;
 }
 
 .product-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     transition: transform var(--transition-slow);
 }
 
@@ -817,14 +817,14 @@ body.modal-open {
 }
 
 .brochure-image {
-    background: var(--bg-secondary);
+    background: #e7e7e3;
     min-height: 320px;
 }
 
 .brochure-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
 }
 
 .brochure-body {
