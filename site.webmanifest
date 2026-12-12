@@ -1,0 +1,11 @@
+{
+  "name": "Steven Rantai Ponton",
+  "short_name": "Rantai Ponton",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#004E89",
+  "icons": [
+    { "src": "assets/images/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

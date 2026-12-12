@@ -1,6 +1,6 @@
-// ========================================
-// Product Data
-// ========================================
+// Data website Steven Rantai Ponton.
+// Gambar produk saat ini adalah ilustrasi studio sementara dari foto lama,
+// sampai Steven menyetor foto produk asli.
 
 const productsData = [
     {
@@ -8,218 +8,188 @@ const productsData = [
         category: 'chain',
         categoryName: 'Rantai Ponton',
         title: 'Rantai Ponton Heavy Duty 20mm',
-        description: 'Rantai ponton berkualitas tinggi dengan diameter 20mm, tahan korosi dan beban ekstrem.',
-        image: 'assets/images/products/chain-heavy-20mm.webp?v=20261210',
-        alt: 'Foto studio produk Rantai Ponton Heavy Duty 20mm - Steven Rantai Ponton',
-        badge: 'Best Seller',
-        specs: {
-            'Diameter': '20mm',
-            'Material': 'Baja Galvanis',
-            'Beban Maks': '5000 kg',
-            'Panjang': 'Custom'
-        },
+        description: 'Komponen rantai ponton diameter 20mm. Material, panjang, dan konfigurasi akhir disesuaikan dengan kebutuhan proyek.',
+        image: 'assets/images/products/chain-heavy-20mm.webp?v=20261212',
+        image480: 'assets/images/products/chain-heavy-20mm-480.webp?v=20261212',
+        image320: 'assets/images/products/chain-heavy-20mm-320.webp?v=20261212',
+        image800: 'assets/images/products/chain-heavy-20mm-800.webp?v=20261212',
+        imageWidth: 765,
+        alt: 'Ilustrasi studio dua komponen Rantai Ponton Heavy Duty 20mm, satu berdiri dan satu berbaring',
+        specs: { 'Diameter': '20mm', 'Jenis': 'Rantai ponton', 'Ukuran': 'Custom', 'Ketersediaan': 'Konfirmasi via WhatsApp' }
     },
     {
         id: 2,
         category: 'chain',
         categoryName: 'Rantai Ponton',
         title: 'Rantai Ponton Medium 16mm',
-        description: 'Rantai standar untuk ponton menengah dengan ketahanan optimal terhadap air laut.',
-        image: 'assets/images/products/chain-medium-16mm.webp?v=20261210',
-        alt: 'Foto studio produk Rantai Ponton Medium 16mm - Steven Rantai Ponton',
-        badge: 'Ready Stock',
-        specs: {
-            'Diameter': '16mm',
-            'Material': 'Baja Galvanis',
-            'Beban Maks': '3500 kg',
-            'Panjang': 'Custom'
-        },
+        description: 'Komponen rantai ponton diameter 16mm untuk kebutuhan ponton dan peralatan amphibi.',
+        image: 'assets/images/products/chain-medium-16mm.webp?v=20261212',
+        image480: 'assets/images/products/chain-medium-16mm-480.webp?v=20261212',
+        image320: 'assets/images/products/chain-medium-16mm-320.webp?v=20261212',
+        image800: 'assets/images/products/chain-medium-16mm-800.webp?v=20261212',
+        imageWidth: 800,
+        alt: 'Ilustrasi studio dua komponen Rantai Ponton Medium 16mm, satu berdiri dan satu berbaring',
+        specs: { 'Diameter': '16mm', 'Jenis': 'Rantai ponton', 'Ukuran': 'Custom', 'Ketersediaan': 'Konfirmasi via WhatsApp' }
     },
     {
         id: 3,
         category: 'chain',
         categoryName: 'Rantai Ponton',
         title: 'Rantai Ponton Light 13mm',
-        description: 'Rantai ringan untuk ponton kecil dan boat dock dengan daya tahan tinggi.',
-        image: 'assets/images/products/chain-light-13mm.webp?v=20261210',
-        alt: 'Foto studio produk Rantai Ponton Light 13mm - Steven Rantai Ponton',
-        badge: 'Ekonomis',
-        specs: {
-            'Diameter': '13mm',
-            'Material': 'Baja Galvanis',
-            'Beban Maks': '2000 kg',
-            'Panjang': 'Custom'
-        },
+        description: 'Komponen rantai ponton diameter 13mm. Spesifikasi akhir mengikuti kebutuhan dan kondisi pemakaian.',
+        image: 'assets/images/products/chain-light-13mm.webp?v=20261212',
+        image480: 'assets/images/products/chain-light-13mm-480.webp?v=20261212',
+        image320: 'assets/images/products/chain-light-13mm-320.webp?v=20261212',
+        image800: 'assets/images/products/chain-light-13mm-800.webp?v=20261212',
+        imageWidth: 800,
+        alt: 'Ilustrasi studio komponen Rantai Ponton Light 13mm',
+        specs: { 'Diameter': '13mm', 'Jenis': 'Rantai ponton', 'Ukuran': 'Custom', 'Ketersediaan': 'Konfirmasi via WhatsApp' }
     },
     {
         id: 4,
         category: 'excavator',
         categoryName: 'Excavator Amphibi',
         title: 'Ponton Excavator 7x14m',
-        description: 'Platform ponton ukuran besar untuk excavator hingga 20 ton, dilengkapi sistem anchoring.',
-        image: 'assets/images/products/pontoon-excavator-7x14.webp?v=20261210',
-        alt: 'Foto studio produk Ponton Excavator 7x14m - Steven Rantai Ponton',
-        badge: 'Premium',
-        specs: {
-            'Ukuran': '7m x 14m',
-            'Kapasitas': '20 ton',
-            'Material': 'Steel Frame',
-            'Sistem': 'Chain Anchoring'
-        },
+        description: 'Kebutuhan ponton excavator ukuran 7x14 meter dengan konfigurasi yang disesuaikan untuk proyek.',
+        image: 'assets/images/products/pontoon-excavator-7x14.webp?v=20261212',
+        image480: 'assets/images/products/pontoon-excavator-7x14-480.webp?v=20261212',
+        image320: 'assets/images/products/pontoon-excavator-7x14-320.webp?v=20261212',
+        image800: 'assets/images/products/pontoon-excavator-7x14-800.webp?v=20261212',
+        imageWidth: 765,
+        alt: 'Ilustrasi studio potongan rantai untuk Ponton Excavator 7x14m',
+        specs: { 'Ukuran': '7m x 14m', 'Kategori': 'Excavator amphibi', 'Konfigurasi': 'Custom', 'Ketersediaan': 'Konfirmasi via WhatsApp' }
     },
     {
         id: 5,
         category: 'excavator',
         categoryName: 'Excavator Amphibi',
         title: 'Ponton Excavator 7x10m',
-        description: 'Platform ponton standar untuk excavator menengah, ideal untuk normalisasi sungai.',
-        image: 'assets/images/products/pontoon-excavator-7x10.webp?v=20261210',
-        alt: 'Foto studio produk Ponton Excavator 7x10m - Steven Rantai Ponton',
-        badge: 'Best Seller',
-        specs: {
-            'Ukuran': '7m x 10m',
-            'Kapasitas': '15 ton',
-            'Material': 'Steel Frame',
-            'Sistem': 'Chain Anchoring'
-        },
+        description: 'Kebutuhan ponton excavator ukuran 7x10 meter dengan konfigurasi yang disesuaikan untuk proyek.',
+        image: 'assets/images/products/pontoon-excavator-7x10.webp?v=20261212',
+        image480: 'assets/images/products/pontoon-excavator-7x10-480.webp?v=20261212',
+        image320: 'assets/images/products/pontoon-excavator-7x10-320.webp?v=20261212',
+        image800: 'assets/images/products/pontoon-excavator-7x10-800.webp?v=20261212',
+        imageWidth: 800,
+        alt: 'Ilustrasi studio potongan rantai untuk Ponton Excavator 7x10m',
+        specs: { 'Ukuran': '7m x 10m', 'Kategori': 'Excavator amphibi', 'Konfigurasi': 'Custom', 'Ketersediaan': 'Konfirmasi via WhatsApp' }
     },
     {
         id: 6,
         category: 'excavator',
         categoryName: 'Excavator Amphibi',
         title: 'Excavator Long Arm Amphibi',
-        description: 'Excavator amphibi dengan long arm untuk pengerukan dalam dan jangkauan luas.',
-        image: 'assets/images/products/excavator-long-arm.webp?v=20261210',
-        alt: 'Foto studio produk Excavator Long Arm Amphibi - Steven Rantai Ponton',
-        badge: 'New',
-        specs: {
-            'Jangkauan': '18 meter',
-            'Bucket': '0.8 m³',
-            'Engine': '120 HP',
-            'Sistem': 'Full Amphibious'
-        },
+        description: 'Kebutuhan excavator amphibi long arm dan komponen pendukungnya. Detail unit dan konfigurasi dikonfirmasi langsung.',
+        image: 'assets/images/products/excavator-long-arm.webp?v=20261212',
+        image480: 'assets/images/products/excavator-long-arm-480.webp?v=20261212',
+        image320: 'assets/images/products/excavator-long-arm-320.webp?v=20261212',
+        image800: 'assets/images/products/excavator-long-arm-800.webp?v=20261212',
+        imageWidth: 800,
+        alt: 'Ilustrasi studio komponen rantai untuk Excavator Long Arm Amphibi',
+        specs: { 'Kategori': 'Excavator amphibi', 'Konfigurasi': 'Custom', 'Detail unit': 'Konfirmasi via WhatsApp', 'Ketersediaan': 'Konfirmasi via WhatsApp' }
     },
     {
         id: 7,
         category: 'parts',
         categoryName: 'Suku Cadang',
         title: 'Track Pad Rubber Tractor',
-        description: 'Karet track pad untuk tractor roda 4, tahan aus dan meningkatkan traksi.',
-        image: 'assets/images/products/track-pad-rubber.webp?v=20261210',
-        alt: 'Foto studio produk Track Pad Rubber Tractor - Steven Rantai Ponton',
-        badge: 'Ready Stock',
-        specs: {
-            'Kompatibel': 'R4 Tractor',
-            'Material': 'Natural Rubber',
-            'Ketebalan': '25mm',
-            'Warranty': '6 bulan'
-        },
+        description: 'Suku cadang track pad karet untuk tractor. Kompatibilitas dan ukuran perlu dicocokkan dengan unit yang dipakai.',
+        image: 'assets/images/products/track-pad-rubber.webp?v=20261212',
+        image480: 'assets/images/products/track-pad-rubber-480.webp?v=20261212',
+        image320: 'assets/images/products/track-pad-rubber-320.webp?v=20261212',
+        image800: 'assets/images/products/track-pad-rubber-800.webp?v=20261212',
+        imageWidth: 800,
+        alt: 'Ilustrasi studio komponen Track Pad Rubber Tractor',
+        specs: { 'Kategori': 'Suku cadang', 'Kompatibilitas': 'Konfirmasi via WhatsApp', 'Ukuran': 'Sesuai unit', 'Ketersediaan': 'Konfirmasi via WhatsApp' }
     },
     {
         id: 8,
         category: 'parts',
         categoryName: 'Suku Cadang',
         title: 'Shackle Connector 25mm',
-        description: 'Penghubung rantai berkualitas tinggi untuk sistem anchoring ponton.',
-        image: 'assets/images/products/shackle-25mm.webp?v=20261210',
-        alt: 'Foto studio produk Shackle Connector 25mm - Steven Rantai Ponton',
-        badge: 'Ready Stock',
-        specs: {
-            'Ukuran': '25mm',
-            'Material': 'Stainless Steel',
-            'Beban Kerja': '6 ton',
-            'Standard': 'ISO 2415'
-        },
+        description: 'Komponen penghubung rantai ukuran 25mm untuk kebutuhan ponton dan anchoring.',
+        image: 'assets/images/products/shackle-25mm.webp?v=20261212',
+        image480: 'assets/images/products/shackle-25mm-480.webp?v=20261212',
+        image320: 'assets/images/products/shackle-25mm-320.webp?v=20261212',
+        image800: 'assets/images/products/shackle-25mm-800.webp?v=20261212',
+        imageWidth: 800,
+        alt: 'Ilustrasi studio dua komponen Shackle Connector 25mm',
+        specs: { 'Ukuran': '25mm', 'Kategori': 'Suku cadang', 'Penggunaan': 'Penghubung rantai', 'Ketersediaan': 'Konfirmasi via WhatsApp' }
     },
     {
         id: 9,
         category: 'parts',
         categoryName: 'Suku Cadang',
         title: 'Concrete Anchor 1000kg',
-        description: 'Anchor beton untuk sistem mooring ponton dengan daya tahan ekstrem.',
-        image: 'assets/images/products/concrete-anchor-1000kg.webp?v=20261210',
-        alt: 'Foto studio produk Concrete Anchor 1000kg - Steven Rantai Ponton',
-        badge: 'Heavy Duty',
-        specs: {
-            'Berat': '1000 kg',
-            'Dimensi': '1000x1200x360mm',
-            'Loop': '2 x 18mm',
-            'Aplikasi': 'Boat Pontoon'
-        },
+        description: 'Kebutuhan concrete anchor 1000kg untuk sistem mooring ponton. Dimensi dan konfigurasi dikonfirmasi langsung.',
+        image: 'assets/images/products/concrete-anchor-1000kg.webp?v=20261212',
+        image480: 'assets/images/products/concrete-anchor-1000kg-480.webp?v=20261212',
+        image320: 'assets/images/products/concrete-anchor-1000kg-320.webp?v=20261212',
+        image800: 'assets/images/products/concrete-anchor-1000kg-800.webp?v=20261212',
+        imageWidth: 784,
+        alt: 'Ilustrasi studio komponen untuk Concrete Anchor 1000kg',
+        specs: { 'Berat': '1000 kg', 'Kategori': 'Suku cadang', 'Dimensi': 'Konfirmasi via WhatsApp', 'Ketersediaan': 'Konfirmasi via WhatsApp' }
     }
 ];
-
-// ========================================
-// Portfolio Data
-// ========================================
 
 const portfolioData = [
     {
         id: 1,
-        category: 'infrastructure',
-        title: 'Normalisasi Sungai Brantas',
-        description: 'Proyek pengerukan dan normalisasi sungai menggunakan excavator amphibi dengan ponton 7x14m.',
-        location: 'Surabaya, Jawa Timur',
-        year: '2024',
+        category: 'Komponen Rantai',
+        title: 'Mata Rantai dan Roller',
+        description: 'Dokumentasi komponen mata rantai ponton.',
         image: 'assets/images/portfolio/brantas-river.webp',
-        alt: 'Mata rantai gelap close-up - proyek Normalisasi Sungai Brantas, Surabaya',
+        image480: 'assets/images/portfolio/brantas-river-480.webp',
+        alt: 'Mata rantai gelap dilihat dari dekat'
     },
     {
         id: 2,
-        category: 'marine',
-        title: 'Dermaga Apung Pelabuhan Tanjung Perak',
-        description: 'Instalasi rantai ponton heavy duty untuk dermaga apung kapasitas 50 ton.',
-        location: 'Surabaya, Jawa Timur',
-        year: '2023',
+        category: 'Komponen Rantai',
+        title: 'Pin Rantai',
+        description: 'Dokumentasi pin sebagai komponen penghubung rantai.',
         image: 'assets/images/portfolio/tanjung-perak.webp',
-        alt: 'Pin rantai dalam kemasan plastik - proyek Dermaga Apung Pelabuhan Tanjung Perak, Surabaya',
+        image480: 'assets/images/portfolio/tanjung-perak-480.webp',
+        alt: 'Pin rantai dalam kemasan plastik'
     },
     {
         id: 3,
-        category: 'infrastructure',
-        title: 'Jembatan Ponton Mahakam',
-        description: 'Pembuatan dan instalasi jembatan ponton permanen dengan sistem chain anchoring.',
-        location: 'Samarinda, Kalimantan Timur',
-        year: '2024',
+        category: 'Komponen Rantai',
+        title: 'Plat Rantai Ponton',
+        description: 'Dokumentasi susunan plat rantai ponton.',
         image: 'assets/images/portfolio/mahakam-bridge.webp',
-        alt: 'Tumpukan plat rantai di lantai pabrik - proyek Jembatan Ponton Mahakam, Samarinda',
+        image480: 'assets/images/portfolio/mahakam-bridge-480.webp',
+        alt: 'Tumpukan plat rantai ponton'
     },
     {
         id: 4,
-        category: 'mining',
-        title: 'Pengerukan Kolam Retensi',
-        description: 'Penyediaan excavator amphibi untuk proyek pengerukan kolam tambang batubara.',
-        location: 'Sangatta, Kalimantan Timur',
-        year: '2023',
+        category: 'Komponen Rantai',
+        title: 'Bushing dan Roller',
+        description: 'Dokumentasi bushing dan roller logam untuk rantai.',
         image: 'assets/images/portfolio/retention-pond.webp',
-        alt: 'Tumpukan bushing dan roller logam besar - proyek Pengerukan Kolam Retensi, Sangatta',
+        image480: 'assets/images/portfolio/retention-pond-480.webp',
+        alt: 'Tumpukan bushing dan roller logam'
     },
     {
         id: 5,
-        category: 'marine',
-        title: 'Marina Apung Benoa',
-        description: 'Sistem rantai ponton dan mooring untuk marina yacht dengan 20 berth.',
-        location: 'Benoa, Bali',
-        year: '2025',
+        category: 'Komponen Rantai',
+        title: 'Cincin Bushing',
+        description: 'Dokumentasi cincin bushing komponen rantai.',
         image: 'assets/images/portfolio/benoa-marina.webp',
-        alt: 'Cincin bushing perak bertumpuk dilihat dari atas - proyek Marina Apung Benoa, Bali',
+        image480: 'assets/images/portfolio/benoa-marina-480.webp',
+        alt: 'Cincin bushing perak bertumpuk dilihat dari atas'
     },
     {
         id: 6,
-        category: 'infrastructure',
-        title: 'Kanal Drainase Kota',
-        description: 'Normalisasi kanal menggunakan excavator long arm amphibi.',
-        location: 'Semarang, Jawa Tengah',
-        year: '2024',
+        category: 'Komponen Rantai',
+        title: 'Komponen dalam Peti',
+        description: 'Dokumentasi komponen rantai sebelum pengiriman atau pemasangan.',
         image: 'assets/images/portfolio/canal-drainage.webp',
-        alt: 'Komponen rantai dalam peti kayu di lantai pabrik - proyek Kanal Drainase Kota, Semarang',
+        image480: 'assets/images/portfolio/canal-drainage-480.webp',
+        alt: 'Komponen rantai dalam peti kayu'
     }
 ];
 
-// ========================================
-// Testimonials Data
-// ========================================
-
+// Data testimoni lama sengaja tidak ditampilkan sampai Steven mengonfirmasi
+// nama, jabatan, perusahaan, dan izin publikasinya.
 const testimonialsData = [
     {
         id: 1,
@@ -227,8 +197,7 @@ const testimonialsData = [
         position: 'Project Manager',
         company: 'PT Waskita Karya',
         text: 'Kualitas rantai ponton dari Steven sangat memuaskan. Sudah 2 tahun berjalan tanpa masalah di proyek dermaga apung kami.',
-        rating: 5,
-        image: 'assets/images/testimonials/person-1.jpg'
+        rating: 5
     },
     {
         id: 2,
@@ -236,8 +205,7 @@ const testimonialsData = [
         position: 'Site Engineer',
         company: 'PT Adhi Karya',
         text: 'Ponton excavator 7x14m sangat kokoh dan stabil. Tim teknis juga responsif dalam after sales support.',
-        rating: 5,
-        image: 'assets/images/testimonials/person-2.jpg'
+        rating: 5
     },
     {
         id: 3,
@@ -245,12 +213,10 @@ const testimonialsData = [
         position: 'Owner',
         company: 'CV Mandiri Konstruksi',
         text: 'Harga kompetitif dengan kualitas premium. Rekomendasi untuk kontraktor yang butuh alat berat amphibi.',
-        rating: 5,
-        image: 'assets/images/testimonials/person-3.jpg'
+        rating: 5
     }
 ];
 
-// Export untuk digunakan di main.js
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = { productsData, portfolioData, testimonialsData };
 }

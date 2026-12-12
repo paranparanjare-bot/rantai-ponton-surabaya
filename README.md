@@ -1,164 +1,34 @@
-# Steven Rantai Ponton - Website
+# Steven Rantai Ponton
 
-Website profesional untuk CV. Lima Pilar Mulya - Spesialis Rantai Ponton & Excavator Amphibi
+Website company profile statis CV. Lima Pilar Mulya, Surabaya: rantai amphibi, rantai conveyor batu bara, komponen ponton, dan kebutuhan custom.
 
-## 🚀 Fitur
+## Status
 
-- **Responsive Design** - Optimal di desktop, tablet, dan mobile
-- **Modern UI** - Clean, profesional, tidak terlihat template AI
-- **Fast Loading** - Pure vanilla JavaScript, tanpa framework bloat
-- **Easy to Edit** - Semua data terpusat di `assets/js/data.js`
-- **SEO Friendly** - Meta tags dan struktur optimal
+- Live di https://rantaiponton.web.id/ melalui GitHub Pages.
+- Website belum diserahkan ke klien; halaman sementara memakai `noindex, nofollow` sampai data final.
+- Gambar produk adalah ilustrasi studio sementara dari foto lama, menunggu foto asli dari Steven.
+- Testimoni lama disimpan di `assets/js/data.js` tetapi tidak ditampilkan sampai terverifikasi.
 
-## 📁 Struktur File
+## Struktur
 
-```
-steven-rantai-ponton/
-├── index.html                 # Main HTML file
-├── assets/
-│   ├── css/
-│   │   └── main.css          # All styles
-│   ├── js/
-│   │   ├── data.js           # Product, portfolio, testimonial data
-│   │   └── main.js           # Interactive functionality
-│   └── images/
-│       ├── logo.svg
-│       ├── hero-excavator.jpg
-│       ├── workshop.jpg
-│       ├── products/         # Product images
-│       └── portfolio/        # Portfolio images
-└── README.md
+- `index.html` — struktur dan konten awal yang terbaca tanpa JavaScript
+- `assets/css/main.css` — tampilan responsif dan aksesibilitas
+- `assets/js/data.js` — data produk, dokumentasi komponen, dan testimoni belum terverifikasi
+- `assets/js/main.js` — menu, filter, modal produk, dan form WhatsApp
+- `assets/images/` — logo, gambar hero/dokumentasi, dan ilustrasi produk beserta thumbnail responsif
+
+## Pengembangan lokal
+
+```bash
+python3 -m http.server 8080
 ```
 
-## 🎨 Sections
+Lalu buka `http://localhost:8080`.
 
-1. **Hero** - Tagline, CTA, statistik
-2. **About** - Profil perusahaan, visi misi
-3. **Products** - Katalog dengan filter
-4. **Portfolio** - Proyek yang sudah dikerjakan
-5. **Contact** - Form dan info kontak
+## Catatan sebelum serah terima
 
-## ⚙️ Cara Edit Data
-
-### Edit Produk
-
-Buka `assets/js/data.js` dan edit array `productsData`:
-
-```javascript
-{
-    id: 1,
-    category: 'chain',              // chain, excavator, parts
-    categoryName: 'Rantai Ponton',
-    title: 'Nama Produk',
-    description: 'Deskripsi produk...',
-    image: 'assets/images/products/nama-file.jpg',
-    badge: 'Best Seller',           // optional
-    specs: {
-        'Label': 'Value',
-        // tambah spec lainnya
-    },
-    price: 'Rp 850.000',
-    priceLabel: 'per meter'
-}
-```
-
-### Edit Portfolio
-
-Edit array `portfolioData`:
-
-```javascript
-{
-    id: 1,
-    category: 'infrastructure',
-    title: 'Nama Proyek',
-    description: 'Deskripsi...',
-    location: 'Lokasi',
-    year: '2024',
-    image: 'assets/images/portfolio/nama-file.jpg'
-}
-```
-
-### Edit Kontak
-
-Buka `index.html` dan cari section `#contact`, edit:
-- Nomor WhatsApp
-- Email
-- Alamat
-- Jam operasional
-
-## 🎯 Customization
-
-### Ganti Warna
-
-Edit `assets/css/main.css` di bagian `:root`:
-
-```css
-:root {
-    --primary: #FF6B35;        /* Orange utama */
-    --secondary: #004E89;      /* Biru */
-    --accent: #F7B801;         /* Kuning */
-}
-```
-
-### Ganti Logo
-
-Replace file `assets/images/logo.svg` dengan logo baru
-
-### Ganti Font
-
-Edit di `index.html` bagian `<head>` dan ubah Google Fonts URL
-
-## 🖼️ Menambah Gambar Real
-
-Replace placeholder images di folder `assets/images/` dengan foto asli:
-
-1. **Products**: `assets/images/products/`
-2. **Portfolio**: `assets/images/portfolio/`
-3. **Hero**: `assets/images/hero-excavator.jpg`
-4. **Workshop**: `assets/images/workshop.jpg`
-
-Format yang disarankan: JPG atau WebP, max 500KB per file
-
-## 📱 Testing Responsive
-
-Website sudah responsive, test di:
-- Desktop (1920x1080)
-- Tablet Landscape (1024x768)
-- Tablet Portrait (768x1024)
-- Mobile (375x667)
-
-## 🚀 Deployment
-
-### Option 1: Static Hosting (Gratis)
-- **Netlify**: Drag & drop folder
-- **Vercel**: Import dari GitHub
-- **GitHub Pages**: Push ke repo
-
-### Option 2: Shared Hosting
-- Upload via FTP/cPanel File Manager
-- Pastikan `index.html` di root directory
-
-## 🔧 Browser Support
-
-- Chrome/Edge (v90+)
-- Firefox (v88+)
-- Safari (v14+)
-- Mobile browsers (iOS Safari, Chrome Mobile)
-
-## 📝 TODO
-
-- [ ] Replace semua placeholder images dengan foto real
-- [ ] Update nomor WhatsApp di contact form
-- [ ] Update email dan alamat lengkap
-- [ ] Tambah Google Analytics (optional)
-- [ ] Tambah sitemap.xml untuk SEO
-- [ ] Optimize images (compress)
-
-## 👤 Credits
-
-Website by **echoezbe**  
-Designed for: CV. Lima Pilar Mulya - Steven Rantai Ponton
-
----
-
-**Last Updated**: 2026-06-21
+1. Konfirmasi alamat, email, jam operasional, spesifikasi, dan ketersediaan produk.
+2. Ganti ilustrasi AI dengan foto produk asli.
+3. Verifikasi testimoni sebelum ditampilkan.
+4. Hapus `noindex, nofollow` dari `index.html`.
+5. Daftarkan sitemap ke Google Search Console.
