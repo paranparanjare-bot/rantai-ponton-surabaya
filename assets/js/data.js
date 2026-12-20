@@ -72,63 +72,8 @@ const productsData = [
         imageWidth: 800,
         alt: 'Ilustrasi studio potongan rantai untuk Ponton Excavator 7x10m',
         specs: { 'Ukuran': '7m x 10m', 'Kategori': 'Excavator amphibi', 'Konfigurasi': 'Custom', 'Ketersediaan': 'Konfirmasi via WhatsApp' }
-    },
-    {
-        id: 6,
-        category: 'excavator',
-        categoryName: 'Excavator Amphibi',
-        title: 'Excavator Long Arm Amphibi',
-        description: 'Kebutuhan excavator amphibi long arm dan komponen pendukungnya. Detail unit dan konfigurasi dikonfirmasi langsung.',
-        image: 'assets/images/products/excavator-long-arm.webp?v=20261212',
-        image480: 'assets/images/products/excavator-long-arm-480.webp?v=20261212',
-        image320: 'assets/images/products/excavator-long-arm-320.webp?v=20261212',
-        image800: 'assets/images/products/excavator-long-arm-800.webp?v=20261212',
-        imageWidth: 800,
-        alt: 'Ilustrasi studio komponen rantai untuk Excavator Long Arm Amphibi',
-        specs: { 'Kategori': 'Excavator amphibi', 'Konfigurasi': 'Custom', 'Detail unit': 'Konfirmasi via WhatsApp', 'Ketersediaan': 'Konfirmasi via WhatsApp' }
-    },
-    {
-        id: 7,
-        category: 'parts',
-        categoryName: 'Suku Cadang',
-        title: 'Track Pad Rubber Tractor',
-        description: 'Suku cadang track pad karet untuk tractor. Kompatibilitas dan ukuran perlu dicocokkan dengan unit yang dipakai.',
-        image: 'assets/images/products/track-pad-rubber.webp?v=20261212',
-        image480: 'assets/images/products/track-pad-rubber-480.webp?v=20261212',
-        image320: 'assets/images/products/track-pad-rubber-320.webp?v=20261212',
-        image800: 'assets/images/products/track-pad-rubber-800.webp?v=20261212',
-        imageWidth: 800,
-        alt: 'Ilustrasi studio komponen Track Pad Rubber Tractor',
-        specs: { 'Kategori': 'Suku cadang', 'Kompatibilitas': 'Konfirmasi via WhatsApp', 'Ukuran': 'Sesuai unit', 'Ketersediaan': 'Konfirmasi via WhatsApp' }
-    },
-    {
-        id: 8,
-        category: 'parts',
-        categoryName: 'Suku Cadang',
-        title: 'Shackle Connector 25mm',
-        description: 'Komponen penghubung rantai ukuran 25mm untuk kebutuhan ponton dan anchoring.',
-        image: 'assets/images/products/shackle-25mm.webp?v=20261212',
-        image480: 'assets/images/products/shackle-25mm-480.webp?v=20261212',
-        image320: 'assets/images/products/shackle-25mm-320.webp?v=20261212',
-        image800: 'assets/images/products/shackle-25mm-800.webp?v=20261212',
-        imageWidth: 800,
-        alt: 'Ilustrasi studio dua komponen Shackle Connector 25mm',
-        specs: { 'Ukuran': '25mm', 'Kategori': 'Suku cadang', 'Penggunaan': 'Penghubung rantai', 'Ketersediaan': 'Konfirmasi via WhatsApp' }
-    },
-    {
-        id: 9,
-        category: 'parts',
-        categoryName: 'Suku Cadang',
-        title: 'Concrete Anchor 1000kg',
-        description: 'Kebutuhan concrete anchor 1000kg untuk sistem mooring ponton. Dimensi dan konfigurasi dikonfirmasi langsung.',
-        image: 'assets/images/products/concrete-anchor-1000kg.webp?v=20261212',
-        image480: 'assets/images/products/concrete-anchor-1000kg-480.webp?v=20261212',
-        image320: 'assets/images/products/concrete-anchor-1000kg-320.webp?v=20261212',
-        image800: 'assets/images/products/concrete-anchor-1000kg-800.webp?v=20261212',
-        imageWidth: 784,
-        alt: 'Ilustrasi studio komponen untuk Concrete Anchor 1000kg',
-        specs: { 'Berat': '1000 kg', 'Kategori': 'Suku cadang', 'Dimensi': 'Konfirmasi via WhatsApp', 'Ketersediaan': 'Konfirmasi via WhatsApp' }
     }
+
 ];
 
 const portfolioData = [
