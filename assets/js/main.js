@@ -241,36 +241,6 @@
     });
 
     renderProducts('all');
-
-    // Form kontak diteruskan ke WhatsApp
-    var contactForm = document.getElementById('contactForm');
-    var formStatus = document.getElementById('formStatus');
-
-    if (contactForm) {
-        contactForm.addEventListener('submit', function (event) {
-            event.preventDefault();
-            var name = document.getElementById('name').value.trim();
-            var phone = document.getElementById('phone').value.trim();
-            var subjectSelect = document.getElementById('subject');
-            var subject = subjectSelect.options[subjectSelect.selectedIndex].text;
-            var message = document.getElementById('message').value.trim();
-            var whatsappMessage = [
-                '*Pesan dari Website Stephen Rantai Amphibi*',
-                '',
-                '*Nama:* ' + name,
-                '*WhatsApp:* ' + phone,
-                '*Subjek:* ' + subject,
-                '',
-                '*Pesan:*',
-                message
-            ].join('\n');
-            var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(whatsappMessage);
-            window.open(url, '_blank', 'noopener');
-            if (formStatus) formStatus.textContent = 'WhatsApp dibuka di tab baru. Periksa pesan Anda lalu tekan kirim di WhatsApp.';
-            contactForm.reset();
-        });
-    }
-
     // Tautan anchor dengan offset navbar tetap
     document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
         anchor.addEventListener('click', function (event) {
