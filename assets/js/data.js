@@ -1,4 +1,4 @@
-// Data website Steven Rantai Ponton.
+// Data website Stephen Rantai Amphibi.
 // Gambar produk saat ini adalah ilustrasi studio sementara dari foto lama,
 // sampai Steven menyetor foto produk asli.
 

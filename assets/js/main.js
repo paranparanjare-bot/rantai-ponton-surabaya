@@ -1,4 +1,4 @@
-// Steven Rantai Ponton - interaksi website
+// Stephen Rantai Amphibi - interaksi website
 (function () {
     'use strict';
 
@@ -255,7 +255,7 @@
             var subject = subjectSelect.options[subjectSelect.selectedIndex].text;
             var message = document.getElementById('message').value.trim();
             var whatsappMessage = [
-                '*Pesan dari Website Steven Rantai Ponton*',
+                '*Pesan dari Website Stephen Rantai Amphibi*',
                 '',
                 '*Nama:* ' + name,
                 '*WhatsApp:* ' + phone,
