@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rantaiponton.web.id/sitemap.xml
+Sitemap: https://rantaiamphibious.com/sitemap.xml

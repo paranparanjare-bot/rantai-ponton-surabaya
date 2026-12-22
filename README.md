@@ -4,7 +4,7 @@ Website company profile statis CV. Energi Semesta Logamindo, Surabaya: rantai am
 
 ## Status
 
-- Live di https://rantaiponton.web.id/ melalui GitHub Pages.
+- Live di https://rantaiamphibious.com/ melalui GitHub Pages.
 - Website belum diserahkan ke klien; halaman sementara memakai `noindex, nofollow` sampai data final.
 - Gambar produk adalah ilustrasi studio sementara dari foto lama, menunggu foto asli dari Steven.
 - Testimoni lama disimpan di `assets/js/data.js` tetapi tidak ditampilkan sampai terverifikasi.
