@@ -384,7 +384,7 @@ p {
     font-size: 1.125rem;
     line-height: 1.8;
     color: var(--text-secondary);
-    margin-bottom: 2rem;
+    margin-bottom: 0;
 }
 
 .hero-cta {
