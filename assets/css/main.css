@@ -1669,7 +1669,7 @@ body.modal-open .back-to-top { display: none; }
 .video-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:1.75rem}
 .video-actions [hidden]{display:none}
 .btn-secondary{border:2px solid #c2410c;color:#9a3412;background:#fff}
-.video-modal{border:0;padding:0;background:transparent;max-width:min(94vw,980px);width:100%}
+.video-modal{border:0;padding:0;background:transparent;max-width:min(94vw,980px);width:100%;margin:auto}
 .video-modal::backdrop{background:rgba(2,6,23,.82)}
 .video-sheet{position:relative;background:#fff;border-radius:20px;padding:1rem;box-shadow:0 24px 70px rgba(0,0,0,.4)}
 .video-close{position:absolute;z-index:2;top:.65rem;right:.65rem;width:44px;height:44px;border:0;border-radius:50%;background:rgba(15,23,42,.88);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}
@@ -1680,3 +1680,5 @@ body.modal-open .back-to-top { display: none; }
 .video-youtube-link{font-weight:800;color:#b91c1c}
 @media(max-width:900px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.videos{padding:4rem 0}.video-grid{gap:.8rem}.video-card{border-radius:14px}.video-card-body{padding:.75rem}.video-card-title{font-size:.92rem}.video-play span{width:48px;height:48px}.video-sheet{padding:.65rem;border-radius:16px}.video-frame-wrap.is-vertical{max-height:72vh}}
+
+.video-sheet:has(.video-frame-wrap.is-vertical){max-width:520px;margin:0 auto}
