@@ -14,7 +14,8 @@ Website company profile statis CV. Energi Semesta Logamindo, Surabaya: rantai am
 - `index.html` — struktur dan konten awal yang terbaca tanpa JavaScript
 - `assets/css/main.css` — tampilan responsif dan aksesibilitas
 - `assets/js/data.js` — data produk, dokumentasi komponen, dan testimoni belum terverifikasi
-- `assets/js/main.js` — menu, filter, modal produk, dan form WhatsApp
+- `assets/js/main.js` — menu, filter, modal produk, dan pemutar Video & Shorts
+- `assets/data/videos.json` — 15 upload publik terbaru YouTube, diperbarui otomatis tiap 3 jam oleh GitHub Actions dari RSS channel `UCeymMCPgxHne0QUXHERbhkA`
 - `assets/images/` — logo, gambar hero/dokumentasi, dan ilustrasi produk beserta thumbnail responsif
 
 ## Pengembangan lokal

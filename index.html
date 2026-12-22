@@ -63,7 +63,7 @@
     }
     </script>
 
-    <link rel="stylesheet" href="assets/css/main.css?v=20261222">
+    <link rel="stylesheet" href="assets/css/main.css?v=20261222-video">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
@@ -86,6 +86,7 @@
                     <li><a href="#about" class="nav-link">Tentang</a></li>
                     <li><a href="#products" class="nav-link">Produk</a></li>
                     <li><a href="#portfolio" class="nav-link">Dokumentasi</a></li>
+                    <li><a href="#videos" class="nav-link">Video</a></li>
                     <li><a href="#contact" class="nav-link">Kontak</a></li>
                 </ul>
                 <a href="https://wa.me/6285856457677?text=Halo%2C%20saya%20mau%20konsultasi%20kebutuhan%20rantai%20ponton." class="btn btn-primary nav-cta" target="_blank" rel="noopener">Chat WhatsApp</a>
@@ -356,6 +357,23 @@
             </div>
         </section>
 
+        <section class="videos" id="videos" aria-labelledby="videosTitle">
+            <div class="container">
+                <div class="section-header">
+                    <p class="section-badge">YouTube</p>
+                    <h2 class="section-title" id="videosTitle">Video &amp; Shorts</h2>
+                    <p class="section-subtitle">15 video publik terbaru dari channel YouTube rantai ponton. Ketuk thumbnail untuk memutarnya di website ini.</p>
+                </div>
+                <p class="video-status" id="videoStatus" aria-live="polite">Memuat video terbaru…</p>
+                <div class="video-grid" id="videoGrid"></div>
+                <div class="video-actions">
+                    <button class="btn btn-secondary" id="loadMoreVideos" type="button" hidden>Muat Lainnya</button>
+                    <a class="btn btn-primary" href="https://www.youtube.com/channel/UCeymMCPgxHne0QUXHERbhkA" target="_blank" rel="noopener">Lihat Semua di YouTube</a>
+                </div>
+                <noscript><p class="noscript-note">Aktifkan JavaScript untuk memutar video di website, atau <a href="https://www.youtube.com/channel/UCeymMCPgxHne0QUXHERbhkA" target="_blank" rel="noopener">buka channel YouTube rantai ponton</a>.</p></noscript>
+            </div>
+        </section>
+
         <section class="contact" id="contact" aria-labelledby="contactTitle">
             <div class="container">
                 <div class="contact-wrapper">
@@ -383,10 +401,11 @@
                     <p>Pembuatan rantai amphibi, rantai conveyor batu bara, dan komponen ponton di Surabaya.</p>
                     <div class="social-links">
                         <a href="https://wa.me/6285856457677" target="_blank" rel="noopener" aria-label="WA - WhatsApp Stephen Rantai Amphibi">WA</a>
+                        <a href="https://www.youtube.com/channel/UCeymMCPgxHne0QUXHERbhkA" target="_blank" rel="noopener" aria-label="YouTube rantai ponton">YT</a>
                     </div>
                 </div>
                 <nav class="footer-links" aria-label="Tautan footer">
-                    <div class="footer-column"><h3>Perusahaan</h3><ul><li><a href="#about">Tentang Kami</a></li><li><a href="#portfolio">Dokumentasi</a></li><li><a href="#contact">Kontak</a></li></ul></div>
+                    <div class="footer-column"><h3>Perusahaan</h3><ul><li><a href="#about">Tentang Kami</a></li><li><a href="#portfolio">Dokumentasi</a></li><li><a href="#videos">Video</a></li><li><a href="#contact">Kontak</a></li></ul></div>
                     <div class="footer-column"><h3>Produk</h3><ul><li><a href="#products">Bushing &amp; Roller</a></li><li><a href="#products">Rantai Set</a></li><li><a href="#products">Track Shoe</a></li><li><a href="#products">Under Carriage Amphibi</a></li></ul></div>
                     <div class="footer-column"><h3>Layanan</h3><ul><li><a href="#contact">Pembuatan Rantai</a></li><li><a href="#contact">Custom Order</a></li><li><a href="#contact">Komponen Ponton</a></li><li><a href="#contact">Konsultasi</a></li></ul></div>
                 </nav>
@@ -417,7 +436,16 @@
         </div>
     </dialog>
 
+    <dialog class="video-modal" id="videoModal" aria-labelledby="videoModalTitle">
+        <div class="video-sheet">
+            <button class="video-close" type="button" aria-label="Tutup video">&times;</button>
+            <div class="video-frame-wrap" id="videoFrameWrap"></div>
+            <h2 class="video-modal-title" id="videoModalTitle"></h2>
+            <a class="video-youtube-link" id="videoYoutubeLink" href="https://www.youtube.com/channel/UCeymMCPgxHne0QUXHERbhkA" target="_blank" rel="noopener">Buka di YouTube</a>
+        </div>
+    </dialog>
+
     <script src="assets/js/data.js?v=20261222"></script>
-    <script src="assets/js/main.js?v=20261222"></script>
+    <script src="assets/js/main.js?v=20261222-video"></script>
 </body>
 </html>

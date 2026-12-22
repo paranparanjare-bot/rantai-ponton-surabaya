@@ -257,6 +257,161 @@
         });
     }
     renderProducts();
+
+    // Video & Shorts YouTube: daftar disinkronkan otomatis ke assets/data/videos.json
+    var videoGrid = document.getElementById('videoGrid');
+    var videoStatus = document.getElementById('videoStatus');
+    var loadMoreVideos = document.getElementById('loadMoreVideos');
+    var videoModal = document.getElementById('videoModal');
+    var videoFrameWrap = document.getElementById('videoFrameWrap');
+    var allVideos = [];
+    var visibleVideos = 6;
+    var lastVideoTrigger = null;
+
+    function formatVideoDate(value) {
+        var date = new Date(value);
+        if (isNaN(date.getTime())) return '';
+        try {
+            return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+        } catch (error) {
+            return date.toLocaleDateString();
+        }
+    }
+
+    function openVideo(video, trigger) {
+        if (!videoModal || !videoFrameWrap) return;
+        lastVideoTrigger = trigger || document.activeElement;
+        document.getElementById('videoModalTitle').textContent = video.title;
+        document.getElementById('videoYoutubeLink').href = video.url;
+        videoFrameWrap.className = 'video-frame-wrap' + (video.vertical ? ' is-vertical' : '');
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(video.id) + '?autoplay=1&rel=0';
+        iframe.title = video.title;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        replaceChildren(videoFrameWrap, [iframe]);
+        document.body.classList.add('modal-open');
+        if (typeof videoModal.showModal === 'function') {
+            if (!videoModal.open) videoModal.showModal();
+        } else {
+            videoModal.hidden = false;
+            videoModal.setAttribute('open', '');
+        }
+        var closeButton = videoModal.querySelector('.video-close');
+        if (closeButton) closeButton.focus();
+    }
+
+    function finishCloseVideo() {
+        if (videoFrameWrap) replaceChildren(videoFrameWrap, []);
+        document.body.classList.remove('modal-open');
+        if (lastVideoTrigger && document.contains(lastVideoTrigger)) lastVideoTrigger.focus();
+        lastVideoTrigger = null;
+    }
+
+    function closeVideo() {
+        if (!videoModal) return;
+        if (typeof videoModal.close === 'function' && videoModal.open) {
+            videoModal.close();
+        } else {
+            videoModal.hidden = true;
+            videoModal.removeAttribute('open');
+            finishCloseVideo();
+        }
+    }
+
+    function createVideoCard(video) {
+        var card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'video-card' + (video.vertical ? ' is-vertical' : ' is-landscape');
+        card.setAttribute('aria-label', 'Putar video ' + video.title);
+
+        var thumb = document.createElement('span');
+        thumb.className = 'video-thumb';
+        var img = document.createElement('img');
+        img.src = video.thumbnail;
+        img.alt = '';
+        img.setAttribute('aria-hidden', 'true');
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.width = video.thumbnailWidth || (video.vertical ? 720 : 1280);
+        img.height = video.thumbnailHeight || (video.vertical ? 1280 : 720);
+        img.addEventListener('error', function () {
+            img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(video.id) + '/hqdefault.jpg';
+        }, { once: true });
+        var play = document.createElement('span');
+        play.className = 'video-play';
+        play.setAttribute('aria-hidden', 'true');
+        var playIcon = document.createElement('span');
+        playIcon.textContent = '▶';
+        play.appendChild(playIcon);
+        thumb.appendChild(img);
+        thumb.appendChild(play);
+
+        var body = document.createElement('span');
+        body.className = 'video-card-body';
+        var title = document.createElement('span');
+        title.className = 'video-card-title';
+        title.textContent = video.title;
+        var date = document.createElement('span');
+        date.className = 'video-card-date';
+        date.textContent = formatVideoDate(video.published);
+        body.appendChild(title);
+        if (date.textContent) body.appendChild(date);
+
+        card.appendChild(thumb);
+        card.appendChild(body);
+        card.addEventListener('click', function () { openVideo(video, card); });
+        return card;
+    }
+
+    function renderVideos() {
+        if (!videoGrid) return;
+        var shown = allVideos.slice(0, visibleVideos);
+        replaceChildren(videoGrid, shown.map(createVideoCard));
+        if (videoStatus) {
+            videoStatus.textContent = allVideos.length
+                ? 'Menampilkan ' + shown.length + ' dari ' + allVideos.length + ' video terbaru'
+                : 'Video terbaru belum tersedia. Silakan buka channel YouTube kami.';
+        }
+        if (loadMoreVideos) loadMoreVideos.hidden = visibleVideos >= allVideos.length;
+    }
+
+    if (loadMoreVideos) {
+        loadMoreVideos.addEventListener('click', function () {
+            visibleVideos += 6;
+            renderVideos();
+        });
+    }
+    if (videoModal) {
+        videoModal.querySelector('.video-close').addEventListener('click', closeVideo);
+        videoModal.addEventListener('click', function (event) {
+            if (event.target === videoModal) closeVideo();
+        });
+        videoModal.addEventListener('close', finishCloseVideo);
+        document.addEventListener('keydown', function (event) {
+            var open = videoModal.open || !videoModal.hidden;
+            if (open && event.key === 'Escape' && typeof videoModal.showModal !== 'function') closeVideo();
+        });
+    }
+    if (videoGrid && window.fetch) {
+        fetch('assets/data/videos.json', { cache: 'no-cache' })
+            .then(function (response) {
+                if (!response.ok) throw new Error('Daftar video tidak tersedia');
+                return response.json();
+            })
+            .then(function (data) {
+                allVideos = Array.isArray(data.videos) ? data.videos.slice(0, 15) : [];
+                renderVideos();
+            })
+            .catch(function () {
+                allVideos = [];
+                renderVideos();
+            });
+    } else if (videoStatus) {
+        videoStatus.textContent = 'Video terbaru belum tersedia. Silakan buka channel YouTube kami.';
+    }
+
     // Tautan anchor dengan offset navbar tetap
     document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
         anchor.addEventListener('click', function (event) {

@@ -1,0 +1,32 @@
+name: Perbarui video YouTube
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-youtube-videos
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ambil 15 upload terbaru
+        run: python3 .github/scripts/update_videos.py
+      - name: Commit bila berubah
+        run: |
+          if git diff --quiet -- assets/data/videos.json; then
+            echo "Tidak ada video baru."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/videos.json
+          git commit -m "Perbarui daftar video YouTube otomatis"
+          git push
