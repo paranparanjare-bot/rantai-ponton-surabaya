@@ -114,8 +114,8 @@ const productsData = [
         "title": "Bushing Roller 8",
         "category": "bushing-roller",
         "categoryName": "Bushing & Roller",
-        "image480": "assets/images/catalog/bushing-roller/bushing-roller-8-480.webp",
-        "image960": "assets/images/catalog/bushing-roller/bushing-roller-8-960.webp",
+        "image480": "assets/images/catalog/bushing-roller/bushing-roller-8-480.webp?v=20261222c",
+        "image960": "assets/images/catalog/bushing-roller/bushing-roller-8-960.webp?v=20261222c",
         "alt": "Foto produk Bushing Roller 8"
     },
     {
@@ -779,16 +779,10 @@ const productsData = [
 
 const portfolioData = [
     {
-        "title": "Komponen Rantai",
-        "image480": "assets/images/documentation/komponen-rantai-480.webp",
-        "image960": "assets/images/documentation/komponen-rantai-960.webp",
-        "alt": "Dokumentasi Komponen Rantai"
-    },
-    {
-        "title": "Stok Komponen",
-        "image480": "assets/images/documentation/stok-komponen-480.webp",
-        "image960": "assets/images/documentation/stok-komponen-960.webp",
-        "alt": "Dokumentasi Stok Komponen"
+        "title": "With Presdir Rivert Amphibious China",
+        "image480": "assets/images/documentation/with-presdir-rivert-amphibious-china-480.webp",
+        "image960": "assets/images/documentation/with-presdir-rivert-amphibious-china-960.webp",
+        "alt": "Dokumentasi With Presdir Rivert Amphibious China"
     },
     {
         "title": "Dokumentasi Pengiriman 1",
@@ -803,6 +797,24 @@ const portfolioData = [
         "alt": "Dokumentasi Dokumentasi Pengiriman 2"
     },
     {
+        "title": "Penataan Komponen dalam Kontainer",
+        "image480": "assets/images/documentation/penataan-komponen-kontainer-480.webp",
+        "image960": "assets/images/documentation/penataan-komponen-kontainer-960.webp",
+        "alt": "Dokumentasi Penataan Komponen dalam Kontainer"
+    },
+    {
+        "title": "Paket Komponen Siap Kirim",
+        "image480": "assets/images/documentation/paket-komponen-siap-kirim-480.webp",
+        "image960": "assets/images/documentation/paket-komponen-siap-kirim-960.webp",
+        "alt": "Dokumentasi Paket Komponen Siap Kirim"
+    },
+    {
+        "title": "Pemuatan Rantai ke Truk",
+        "image480": "assets/images/documentation/pemuatan-rantai-ke-truk-480.webp",
+        "image960": "assets/images/documentation/pemuatan-rantai-ke-truk-960.webp",
+        "alt": "Dokumentasi Pemuatan Rantai ke Truk"
+    },
+    {
         "title": "Penyiapan Rantai",
         "image480": "assets/images/documentation/penyiapan-rantai-480.webp",
         "image960": "assets/images/documentation/penyiapan-rantai-960.webp",
@@ -813,6 +825,42 @@ const portfolioData = [
         "image480": "assets/images/documentation/pemeriksaan-rantai-480.webp",
         "image960": "assets/images/documentation/pemeriksaan-rantai-960.webp",
         "alt": "Dokumentasi Pemeriksaan Rantai"
+    },
+    {
+        "title": "Rantai Siap Kirim",
+        "image480": "assets/images/documentation/rantai-siap-kirim-480.webp",
+        "image960": "assets/images/documentation/rantai-siap-kirim-960.webp",
+        "alt": "Dokumentasi Rantai Siap Kirim"
+    },
+    {
+        "title": "Bersama Pelanggan",
+        "image480": "assets/images/documentation/bersama-pelanggan-480.webp",
+        "image960": "assets/images/documentation/bersama-pelanggan-960.webp",
+        "alt": "Dokumentasi Bersama Pelanggan"
+    },
+    {
+        "title": "Excavator Amphibi dan Tim",
+        "image480": "assets/images/documentation/excavator-amphibi-dan-tim-480.webp",
+        "image960": "assets/images/documentation/excavator-amphibi-dan-tim-960.webp",
+        "alt": "Dokumentasi Excavator Amphibi dan Tim"
+    },
+    {
+        "title": "Dokumentasi Lapangan",
+        "image480": "assets/images/documentation/dokumentasi-lapangan-480.webp",
+        "image960": "assets/images/documentation/dokumentasi-lapangan-960.webp",
+        "alt": "Dokumentasi Dokumentasi Lapangan"
+    },
+    {
+        "title": "Komponen Rantai",
+        "image480": "assets/images/documentation/komponen-rantai-480.webp",
+        "image960": "assets/images/documentation/komponen-rantai-960.webp",
+        "alt": "Dokumentasi Komponen Rantai"
+    },
+    {
+        "title": "Stok Komponen",
+        "image480": "assets/images/documentation/stok-komponen-480.webp",
+        "image960": "assets/images/documentation/stok-komponen-960.webp",
+        "alt": "Dokumentasi Stok Komponen"
     },
     {
         "title": "Uji Kekerasan Bushing Pin",
