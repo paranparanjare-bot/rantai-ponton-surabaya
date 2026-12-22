@@ -1631,3 +1631,22 @@ body.modal-open .back-to-top { display: none; }
         display: none;
     }
 }
+
+/* Katalog 86 produk 1:1 — 22 Des 2026 */
+.catalog-tools{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin:0 auto 1rem;max-width:920px}
+.catalog-search{display:grid;gap:.35rem;flex:1;text-align:left;font-weight:700;color:var(--text-dark,#17212b)}
+.catalog-search input{width:100%;min-height:48px;border:1px solid #cbd5e1;border-radius:12px;padding:.75rem 1rem;font:inherit;background:#fff;color:#17212b}
+.catalog-search input:focus{outline:3px solid rgba(194,65,12,.28);border-color:#c2410c}
+.catalog-count{margin:0;color:#52606d;white-space:nowrap}
+.product-filters{flex-wrap:wrap}
+.product-image{aspect-ratio:1/1}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.product-name{min-height:3.2em;display:flex;align-items:center;justify-content:center}
+.catalog-more{display:flex;justify-content:center;margin-top:1.5rem}
+.catalog-more [hidden]{display:none}
+.catalog-empty{grid-column:1/-1;text-align:center;padding:2rem;color:#52606d}
+.brochure-image{aspect-ratio:1/1}
+.brochure-image img{width:100%;height:100%;object-fit:contain}
+.portfolio-image{aspect-ratio:1/1}
+.portfolio-image img{width:100%;height:100%;object-fit:cover}
+@media(max-width:640px){.catalog-tools{align-items:stretch;flex-direction:column}.catalog-count{white-space:normal}.product-name{font-size:.92rem}}

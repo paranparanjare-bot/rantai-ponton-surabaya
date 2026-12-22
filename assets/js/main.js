@@ -91,6 +91,11 @@
     // Galeri produk model buku brosur
     var productsGrid = document.getElementById('productsGrid');
     var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+    var productSearch = document.getElementById('productSearch');
+    var catalogCount = document.getElementById('catalogCount');
+    var loadMoreButton = document.getElementById('loadMoreProducts');
+    var activeFilter = 'all';
+    var visibleProducts = 24;
     var productModal = document.getElementById('productModal');
     var currentProducts = typeof productsData !== 'undefined' ? productsData.slice() : [];
     var currentIndex = 0;
@@ -106,15 +111,15 @@
         var imageWrap = document.createElement('span');
         imageWrap.className = 'product-image';
         var img = document.createElement('img');
-        img.src = product.image320;
-        img.srcset = product.image320 + ' 320w, ' + product.image480 + ' 480w, ' + product.image800 + ' ' + product.imageWidth + 'w';
+        img.src = product.image480;
+        img.srcset = product.image480 + ' 480w, ' + product.image960 + ' 960w';
         img.sizes = '(max-width: 768px) 45vw, (max-width: 1024px) 30vw, 370px';
         img.alt = '';
         img.setAttribute('aria-hidden', 'true');
         img.loading = 'lazy';
         img.decoding = 'async';
         img.width = 480;
-        img.height = 360;
+        img.height = 480;
         img.addEventListener('error', function () { img.src = 'assets/images/placeholder.svg'; }, { once: true });
         imageWrap.appendChild(img);
 
@@ -128,12 +133,25 @@
         return card;
     }
 
-    function renderProducts(filter) {
+    function renderProducts() {
         if (!productsGrid || typeof productsData === 'undefined') return;
-        currentProducts = !filter || filter === 'all'
-            ? productsData.slice()
-            : productsData.filter(function (product) { return product.category === filter; });
-        replaceChildren(productsGrid, currentProducts.map(createProductCard));
+        var query = productSearch ? productSearch.value.trim().toLowerCase() : '';
+        currentProducts = productsData.filter(function (product) {
+            var categoryMatches = activeFilter === 'all' || product.category === activeFilter;
+            var queryMatches = !query || (product.title + ' ' + product.categoryName).toLowerCase().indexOf(query) !== -1;
+            return categoryMatches && queryMatches;
+        });
+        var shown = currentProducts.slice(0, visibleProducts);
+        if (shown.length) {
+            replaceChildren(productsGrid, shown.map(createProductCard));
+        } else {
+            var empty = document.createElement('p');
+            empty.className = 'catalog-empty';
+            empty.textContent = 'Produk tidak ditemukan.';
+            replaceChildren(productsGrid, [empty]);
+        }
+        if (catalogCount) catalogCount.textContent = 'Menampilkan ' + shown.length + ' dari ' + currentProducts.length + ' produk';
+        if (loadMoreButton) loadMoreButton.hidden = visibleProducts >= currentProducts.length;
     }
 
     function renderBrochure() {
@@ -141,30 +159,14 @@
         if (!product || !productModal) return;
 
         var img = productModal.querySelector('.brochure-image img');
-        img.src = product.image;
+        img.src = product.image960;
         img.alt = product.alt || product.title;
         img.onerror = function () { img.src = 'assets/images/placeholder.svg'; };
 
         productModal.querySelector('.brochure-category').textContent = product.categoryName;
         productModal.querySelector('.brochure-title').textContent = product.title;
-        productModal.querySelector('.brochure-description').textContent = product.description;
 
-        var specs = Object.entries(product.specs).map(function (entry) {
-            var item = document.createElement('div');
-            item.className = 'spec-item';
-            var label = document.createElement('span');
-            label.className = 'spec-label';
-            label.textContent = entry[0];
-            var value = document.createElement('span');
-            value.className = 'spec-value';
-            value.textContent = entry[1];
-            item.appendChild(label);
-            item.appendChild(value);
-            return item;
-        });
-        replaceChildren(productModal.querySelector('.brochure-specs'), specs);
-
-        var message = encodeURIComponent('Halo, saya mau tanya harga dan ketersediaan ' + product.title + '.');
+        var message = encodeURIComponent('Halo, saya mau tanya produk ' + product.title + '.');
         productModal.querySelector('.brochure-wa').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + message;
         productModal.querySelector('.brochure-page').textContent =
             'Produk ' + (currentIndex + 1) + ' dari ' + currentProducts.length;
@@ -236,11 +238,25 @@
                 item.classList.toggle('active', active);
                 item.setAttribute('aria-pressed', active ? 'true' : 'false');
             });
-            renderProducts(button.dataset.filter);
+            activeFilter = button.dataset.filter;
+            visibleProducts = 24;
+            renderProducts();
         });
     });
 
-    renderProducts('all');
+    if (productSearch) {
+        productSearch.addEventListener('input', function () {
+            visibleProducts = 24;
+            renderProducts();
+        });
+    }
+    if (loadMoreButton) {
+        loadMoreButton.addEventListener('click', function () {
+            visibleProducts += 24;
+            renderProducts();
+        });
+    }
+    renderProducts();
     // Tautan anchor dengan offset navbar tetap
     document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
         anchor.addEventListener('click', function (event) {
