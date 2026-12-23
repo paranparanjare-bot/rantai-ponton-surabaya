@@ -2,8 +2,18 @@
   "channel": "rantai ponton",
   "channelId": "UCeymMCPgxHne0QUXHERbhkA",
   "channelUrl": "https://www.youtube.com/channel/UCeymMCPgxHne0QUXHERbhkA",
-  "updatedAt": "2026-12-22T16:28:30.781883+00:00",
+  "updatedAt": "2026-12-23T20:43:14.969380+00:00",
   "videos": [
+    {
+      "id": "bAs1pr0giIY",
+      "title": "Teknik mudah merakit rantai excavator amphibi. #rantaiamphibisurabaya",
+      "published": "2026-12-23T15:08:26+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/bAs1pr0giIY/oar2.jpg",
+      "thumbnailWidth": 720,
+      "thumbnailHeight": 1280,
+      "vertical": true,
+      "url": "https://www.youtube.com/watch?v=bAs1pr0giIY"
+    },
     {
       "id": "tAlfiuUpeoo",
       "title": "Sparepart rantai excavator amphibi, LINK PLATE, #linkplaterantaiamphibi",
