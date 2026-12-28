@@ -14,6 +14,27 @@
         (children || []).forEach(function (child) { element.appendChild(child); });
     }
 
+
+    function addSwipe(element, step) {
+        if (!element) return;
+        var startX = null;
+        var startY = null;
+        element.addEventListener('touchstart', function (event) {
+            if (!event.touches || event.touches.length !== 1) return;
+            startX = event.touches[0].clientX;
+            startY = event.touches[0].clientY;
+        }, { passive: true });
+        element.addEventListener('touchend', function (event) {
+            if (startX === null || !event.changedTouches || !event.changedTouches.length) return;
+            var dx = event.changedTouches[0].clientX - startX;
+            var dy = event.changedTouches[0].clientY - startY;
+            startX = null;
+            startY = null;
+            if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+            step(dx < 0 ? 1 : -1);
+        }, { passive: true });
+    }
+
     // Navigasi mobile
     var navbar = document.getElementById('navbar');
     var navToggle = document.getElementById('navToggle');
@@ -213,6 +234,7 @@
 
     if (productModal) {
         productModal.querySelector('.brochure-close').addEventListener('click', closeBrochure);
+        addSwipe(productModal.querySelector('.media-image'), brochureStep);
         productModal.querySelector('.brochure-prev').addEventListener('click', function () { brochureStep(-1); });
         productModal.querySelector('.brochure-next').addEventListener('click', function () { brochureStep(1); });
         productModal.addEventListener('click', function (event) {
@@ -351,6 +373,7 @@
     });
     if (documentationModal) {
         documentationModal.querySelector('.documentation-close').addEventListener('click', closeDocumentation);
+        addSwipe(documentationModal.querySelector('.media-image'), documentationStep);
         documentationModal.querySelector('.documentation-prev').addEventListener('click', function () { documentationStep(-1); });
         documentationModal.querySelector('.documentation-next').addEventListener('click', function () { documentationStep(1); });
         documentationModal.addEventListener('click', function (event) {
@@ -508,6 +531,7 @@
     }
     if (videoModal) {
         videoModal.querySelector('.video-close').addEventListener('click', closeVideo);
+        addSwipe(videoModal.querySelector('.video-sheet'), videoStep);
         videoModal.querySelector('.video-prev').addEventListener('click', function () { videoStep(-1); });
         videoModal.querySelector('.video-next').addEventListener('click', function () { videoStep(1); });
         videoModal.addEventListener('click', function (event) {
