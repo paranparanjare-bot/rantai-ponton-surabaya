@@ -1726,3 +1726,20 @@ body.modal-open .back-to-top { display: none; }
 .video-frame-wrap.is-vertical{width:min(100%,calc(68vh * 9 / 16));max-height:68vh}
 }
 @media(min-width:641px) and (max-width:900px){.media-sheet{width:76vw;max-width:76vw}.video-modal{width:76vw;max-width:76vw}}
+
+/* Pop-up HP hampir layar penuh — 28 Des 2026 */
+@media(max-width:640px){
+.media-modal{padding:8px}
+.media-sheet{width:calc(100vw - 16px);max-width:calc(100vw - 16px);height:calc(100vh - 16px);height:calc(100dvh - 16px);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);display:flex;flex-direction:column;overflow:hidden;border-radius:20px}
+.media-image{flex:1;min-height:0;aspect-ratio:auto}
+.media-body{flex:none;padding:14px 16px 18px}
+.media-actions{grid-template-columns:52px 1fr 52px}
+.media-nav,.brochure-wa{height:50px}
+.video-modal{width:calc(100vw - 16px);max-width:calc(100vw - 16px)}
+.video-sheet{height:calc(100vh - 16px);height:calc(100dvh - 16px);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);display:flex;flex-direction:column;overflow:hidden;border-radius:20px;padding:10px}
+.video-frame-wrap{flex:1;min-height:0;width:100%;aspect-ratio:auto;max-height:none}
+.video-frame-wrap.is-vertical{width:100%;max-height:none}
+.video-modal-title{flex:none;margin:14px 6px 0}
+.video-actions-modal{flex:none;margin-top:12px}
+.video-page{flex:none}
+}
