@@ -5,7 +5,7 @@ Website company profile statis CV. Energi Semesta Logamindo, Surabaya: rantai am
 ## Status
 
 - Live di https://rantaiamphibious.com/ melalui GitHub Pages.
-- Website belum diserahkan ke klien; halaman sementara memakai `noindex, nofollow` sampai data final.
+- Website dibuka untuk indeks mesin pencari pada 28 Desember 2026 atas persetujuan Eko.
 - Gambar produk adalah ilustrasi studio sementara dari foto lama, menunggu foto asli dari Steven.
 - Testimoni lama disimpan di `assets/js/data.js` tetapi tidak ditampilkan sampai terverifikasi.
 
@@ -31,5 +31,5 @@ Lalu buka `http://localhost:8080`.
 1. Konfirmasi alamat, email, jam operasional, spesifikasi, dan ketersediaan produk.
 2. Ganti ilustrasi AI dengan foto produk asli.
 3. Verifikasi testimoni sebelum ditampilkan.
-4. Hapus `noindex, nofollow` dari `index.html`.
+4. Indeks mesin pencari sudah dibuka pada 28 Desember 2026.
 5. Daftarkan sitemap ke Google Search Console.
