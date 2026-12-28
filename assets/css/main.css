@@ -1691,3 +1691,26 @@ body.modal-open .back-to-top { display: none; }
 .hero-image .image-wrapper img{border-radius:20px}
 .about-image{overflow:visible;background:transparent;box-shadow:none}
 .about-image img{border-radius:20px}
+
+/* Pop-up media dominan + tampil awal 4 — 28 Des 2026 */
+.section-count{text-align:center;color:#52606d;margin:-1rem 0 1.5rem}
+.documentation-card{width:100%;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.documentation-card .portfolio-image,.documentation-card .portfolio-overlay{display:block}
+.media-modal{padding:.75rem}
+.media-sheet{max-width:min(94vw,620px);max-height:94vh;overflow-y:auto;display:block;border-radius:22px}
+.media-image{position:relative;aspect-ratio:1/1;min-height:0;background:#e5e7eb}
+.media-image img{width:100%;height:100%;object-fit:cover;display:block}
+.media-count{position:absolute;left:12px;bottom:12px;background:rgba(17,24,39,.82);color:#fff;padding:5px 10px;border-radius:999px;font-size:.8rem;font-weight:800}
+.media-close{background:rgba(255,255,255,.94);color:#111827;box-shadow:0 4px 16px rgba(0,0,0,.22)}
+.media-body{padding:14px 16px 16px;display:block}
+.media-title{font-size:1.35rem;line-height:1.25;margin:0 0 12px}
+.media-actions{display:grid;grid-template-columns:48px 1fr 48px;gap:10px;align-items:center}
+.documentation-actions{grid-template-columns:48px 48px;justify-content:space-between}
+.media-nav{height:46px;border:0;border-radius:13px;background:linear-gradient(135deg,#f97316,#c2410c);color:#fff;font-size:2rem;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(234,88,12,.4)}
+.media-nav:hover,.media-nav:focus-visible{filter:brightness(1.08);outline:3px solid rgba(249,115,22,.35);outline-offset:2px}
+.brochure-wa{margin:0;height:46px;display:grid;place-items:center;padding:0 1rem;border-radius:13px;background:#16a34a}
+.brochure-wa:hover{background:#15803d}
+.video-actions-modal{margin-top:.75rem}
+.video-youtube-link{height:46px;display:grid;place-items:center;border-radius:13px;background:#dc2626;color:#fff;text-decoration:none}
+.video-page{text-align:center;color:#64748b;font-weight:700;margin:.65rem 0 0}
+@media(max-width:640px){.media-modal{padding:.5rem}.media-sheet{max-width:96vw;border-radius:18px}.media-title{font-size:1.2rem}.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.portfolio-title{font-size:.95rem}.portfolio-overlay{padding:.8rem}}

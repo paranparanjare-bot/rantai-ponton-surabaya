@@ -95,7 +95,7 @@
     var catalogCount = document.getElementById('catalogCount');
     var loadMoreButton = document.getElementById('loadMoreProducts');
     var activeFilter = 'all';
-    var visibleProducts = 24;
+    var visibleProducts = 4;
     var productModal = document.getElementById('productModal');
     var currentProducts = typeof productsData !== 'undefined' ? productsData.slice() : [];
     var currentIndex = 0;
@@ -163,15 +163,13 @@
         img.alt = product.alt || product.title;
         img.onerror = function () { img.src = 'assets/images/placeholder.svg'; };
 
-        productModal.querySelector('.brochure-category').textContent = product.categoryName;
         productModal.querySelector('.brochure-title').textContent = product.title;
 
         var message = encodeURIComponent('Halo, saya mau tanya produk ' + product.title + '.');
         productModal.querySelector('.brochure-wa').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + message;
         productModal.querySelector('.brochure-page').textContent =
-            'Produk ' + (currentIndex + 1) + ' dari ' + currentProducts.length;
-        productModal.querySelector('.brochure-prev').disabled = currentIndex === 0;
-        productModal.querySelector('.brochure-next').disabled = currentIndex === currentProducts.length - 1;
+            (currentIndex + 1) + ' / ' + currentProducts.length;
+        
     }
 
     function openBrochure(index, trigger) {
@@ -208,9 +206,8 @@
     }
 
     function brochureStep(delta) {
-        var next = currentIndex + delta;
-        if (next < 0 || next >= currentProducts.length) return;
-        currentIndex = next;
+        if (!currentProducts.length) return;
+        currentIndex = (currentIndex + delta + currentProducts.length) % currentProducts.length;
         renderBrochure();
     }
 
@@ -239,24 +236,136 @@
                 item.setAttribute('aria-pressed', active ? 'true' : 'false');
             });
             activeFilter = button.dataset.filter;
-            visibleProducts = 24;
+            visibleProducts = 4;
             renderProducts();
         });
     });
 
     if (productSearch) {
         productSearch.addEventListener('input', function () {
-            visibleProducts = 24;
+            visibleProducts = 4;
             renderProducts();
         });
     }
     if (loadMoreButton) {
         loadMoreButton.addEventListener('click', function () {
-            visibleProducts += 24;
+            visibleProducts += 8;
             renderProducts();
         });
     }
     renderProducts();
+
+
+    // Dokumentasi: tampil 4 dulu, pop-up foto dominan
+    var portfolioGrid = document.getElementById('portfolioGrid');
+    var documentationCount = document.getElementById('documentationCount');
+    var loadMoreDocumentation = document.getElementById('loadMoreDocumentation');
+    var documentationModal = document.getElementById('documentationModal');
+    var allDocumentation = typeof portfolioData !== 'undefined' ? portfolioData.slice() : [];
+    var visibleDocumentation = 4;
+    var documentationIndex = 0;
+    var lastDocumentationTrigger = null;
+
+    function createDocumentationCard(item, index) {
+        var card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'portfolio-card documentation-card';
+        card.setAttribute('aria-label', 'Lihat dokumentasi ' + item.title);
+        var imageWrap = document.createElement('span');
+        imageWrap.className = 'portfolio-image';
+        var img = document.createElement('img');
+        img.src = item.image480;
+        img.srcset = item.image480 + ' 480w, ' + item.image960 + ' 960w';
+        img.sizes = '(max-width: 768px) 92vw, (max-width: 1024px) 45vw, 390px';
+        img.alt = '';
+        img.setAttribute('aria-hidden', 'true');
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.width = 480;
+        img.height = 480;
+        imageWrap.appendChild(img);
+        var overlay = document.createElement('span');
+        overlay.className = 'portfolio-overlay';
+        var title = document.createElement('span');
+        title.className = 'portfolio-title';
+        title.textContent = item.title;
+        overlay.appendChild(title);
+        card.appendChild(imageWrap);
+        card.appendChild(overlay);
+        card.addEventListener('click', function () { openDocumentation(index, card); });
+        return card;
+    }
+    function renderDocumentation() {
+        if (!portfolioGrid || !allDocumentation.length) return;
+        var shown = allDocumentation.slice(0, visibleDocumentation);
+        replaceChildren(portfolioGrid, shown.map(createDocumentationCard));
+        if (documentationCount) documentationCount.textContent = 'Menampilkan ' + shown.length + ' dari ' + allDocumentation.length + ' dokumentasi';
+        if (loadMoreDocumentation) loadMoreDocumentation.hidden = visibleDocumentation >= allDocumentation.length;
+    }
+    function renderDocumentationModal() {
+        var item = allDocumentation[documentationIndex];
+        if (!item || !documentationModal) return;
+        var img = documentationModal.querySelector('.media-image img');
+        img.src = item.image960;
+        img.alt = item.alt || item.title;
+        documentationModal.querySelector('.media-title').textContent = item.title;
+        documentationModal.querySelector('.documentation-page').textContent = (documentationIndex + 1) + ' / ' + allDocumentation.length;
+    }
+    function openDocumentation(index, trigger) {
+        if (!documentationModal || !allDocumentation.length) return;
+        documentationIndex = index;
+        lastDocumentationTrigger = trigger || document.activeElement;
+        renderDocumentationModal();
+        document.body.classList.add('modal-open');
+        if (typeof documentationModal.showModal === 'function') {
+            if (!documentationModal.open) documentationModal.showModal();
+        } else {
+            documentationModal.hidden = false;
+            documentationModal.setAttribute('open', '');
+        }
+        var closeButton = documentationModal.querySelector('.documentation-close');
+        if (closeButton) closeButton.focus();
+    }
+    function finishCloseDocumentation() {
+        document.body.classList.remove('modal-open');
+        if (lastDocumentationTrigger && document.contains(lastDocumentationTrigger)) lastDocumentationTrigger.focus();
+        lastDocumentationTrigger = null;
+    }
+    function closeDocumentation() {
+        if (!documentationModal) return;
+        if (typeof documentationModal.close === 'function' && documentationModal.open) documentationModal.close();
+        else {
+            documentationModal.hidden = true;
+            documentationModal.removeAttribute('open');
+            finishCloseDocumentation();
+        }
+    }
+    function documentationStep(delta) {
+        if (!allDocumentation.length) return;
+        documentationIndex = (documentationIndex + delta + allDocumentation.length) % allDocumentation.length;
+        renderDocumentationModal();
+    }
+    if (loadMoreDocumentation) loadMoreDocumentation.addEventListener('click', function () {
+        visibleDocumentation += 4;
+        renderDocumentation();
+    });
+    if (documentationModal) {
+        documentationModal.querySelector('.documentation-close').addEventListener('click', closeDocumentation);
+        documentationModal.querySelector('.documentation-prev').addEventListener('click', function () { documentationStep(-1); });
+        documentationModal.querySelector('.documentation-next').addEventListener('click', function () { documentationStep(1); });
+        documentationModal.addEventListener('click', function (event) {
+            if (event.target === documentationModal) closeDocumentation();
+        });
+        documentationModal.addEventListener('close', finishCloseDocumentation);
+        document.addEventListener('keydown', function (event) {
+            var open = documentationModal.open || !documentationModal.hidden;
+            if (!open) return;
+            if (event.key === 'Escape' && typeof documentationModal.showModal !== 'function') closeDocumentation();
+            if (event.key === 'ArrowLeft') documentationStep(-1);
+            if (event.key === 'ArrowRight') documentationStep(1);
+        });
+    }
+    renderDocumentation();
 
     // Video & Shorts YouTube: daftar disinkronkan otomatis ke assets/data/videos.json
     var videoGrid = document.getElementById('videoGrid');
@@ -265,7 +374,8 @@
     var videoModal = document.getElementById('videoModal');
     var videoFrameWrap = document.getElementById('videoFrameWrap');
     var allVideos = [];
-    var visibleVideos = 6;
+    var visibleVideos = 4;
+    var currentVideoIndex = 0;
     var lastVideoTrigger = null;
 
     function formatVideoDate(value) {
@@ -278,10 +388,12 @@
         }
     }
 
-    function openVideo(video, trigger) {
-        if (!videoModal || !videoFrameWrap) return;
-        lastVideoTrigger = trigger || document.activeElement;
+    function renderVideoModal() {
+        var video = allVideos[currentVideoIndex];
+        if (!video || !videoModal || !videoFrameWrap) return;
         document.getElementById('videoModalTitle').textContent = video.title;
+        var page = videoModal.querySelector('.video-page');
+        if (page) page.textContent = (currentVideoIndex + 1) + ' / ' + allVideos.length;
         document.getElementById('videoYoutubeLink').href = video.url;
         videoFrameWrap.className = 'video-frame-wrap' + (video.vertical ? ' is-vertical' : '');
         var iframe = document.createElement('iframe');
@@ -291,6 +403,12 @@
         iframe.allowFullscreen = true;
         iframe.referrerPolicy = 'strict-origin-when-cross-origin';
         replaceChildren(videoFrameWrap, [iframe]);
+    }
+    function openVideo(index, trigger) {
+        if (!videoModal || !videoFrameWrap || !allVideos.length) return;
+        currentVideoIndex = index;
+        lastVideoTrigger = trigger || document.activeElement;
+        renderVideoModal();
         document.body.classList.add('modal-open');
         if (typeof videoModal.showModal === 'function') {
             if (!videoModal.open) videoModal.showModal();
@@ -320,7 +438,7 @@
         }
     }
 
-    function createVideoCard(video) {
+    function createVideoCard(video, index) {
         var card = document.createElement('button');
         card.type = 'button';
         card.className = 'video-card' + (video.vertical ? ' is-vertical' : ' is-landscape');
@@ -361,7 +479,7 @@
 
         card.appendChild(thumb);
         card.appendChild(body);
-        card.addEventListener('click', function () { openVideo(video, card); });
+        card.addEventListener('click', function () { openVideo(index, card); });
         return card;
     }
 
@@ -379,19 +497,29 @@
 
     if (loadMoreVideos) {
         loadMoreVideos.addEventListener('click', function () {
-            visibleVideos += 6;
+            visibleVideos += 4;
             renderVideos();
         });
     }
+    function videoStep(delta) {
+        if (!allVideos.length) return;
+        currentVideoIndex = (currentVideoIndex + delta + allVideos.length) % allVideos.length;
+        renderVideoModal();
+    }
     if (videoModal) {
         videoModal.querySelector('.video-close').addEventListener('click', closeVideo);
+        videoModal.querySelector('.video-prev').addEventListener('click', function () { videoStep(-1); });
+        videoModal.querySelector('.video-next').addEventListener('click', function () { videoStep(1); });
         videoModal.addEventListener('click', function (event) {
             if (event.target === videoModal) closeVideo();
         });
         videoModal.addEventListener('close', finishCloseVideo);
         document.addEventListener('keydown', function (event) {
             var open = videoModal.open || !videoModal.hidden;
-            if (open && event.key === 'Escape' && typeof videoModal.showModal !== 'function') closeVideo();
+            if (!open) return;
+            if (event.key === 'Escape' && typeof videoModal.showModal !== 'function') closeVideo();
+            if (event.key === 'ArrowLeft') videoStep(-1);
+            if (event.key === 'ArrowRight') videoStep(1);
         });
     }
     if (videoGrid && window.fetch) {
