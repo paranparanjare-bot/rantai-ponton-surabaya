@@ -1714,3 +1714,15 @@ body.modal-open .back-to-top { display: none; }
 .video-youtube-link{height:46px;display:grid;place-items:center;border-radius:13px;background:#dc2626;color:#fff;text-decoration:none}
 .video-page{text-align:center;color:#64748b;font-weight:700;margin:.65rem 0 0}
 @media(max-width:640px){.media-modal{padding:.5rem}.media-sheet{max-width:96vw;border-radius:18px}.media-title{font-size:1.2rem}.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.portfolio-title{font-size:.95rem}.portfolio-overlay{padding:.8rem}}
+
+/* Pop-up setengah halaman di layar lebar — 28 Des 2026 */
+@media(min-width:901px){
+.media-sheet{width:50vw;max-width:50vw;height:92vh;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.media-image{flex:1;min-height:0;aspect-ratio:auto}
+.media-body{flex:none}
+.video-modal{width:50vw;max-width:50vw}
+.video-sheet{max-height:94vh;overflow-y:auto}
+.video-sheet:has(.video-frame-wrap.is-vertical){max-width:none}
+.video-frame-wrap.is-vertical{width:min(100%,calc(68vh * 9 / 16));max-height:68vh}
+}
+@media(min-width:641px) and (max-width:900px){.media-sheet{width:76vw;max-width:76vw}.video-modal{width:76vw;max-width:76vw}}
